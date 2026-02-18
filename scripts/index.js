@@ -12,17 +12,20 @@ const daysPerYear = daysPerMonth * monthsPerYear;
 const referenceHour = 12;
 const referenceMinute = 9;
 
-/* ================= UPDATE ================= */
-
-function updateClock() {
+function updateClock(){
     const now = new Date();
 
-    /* ===== CALENDRIER DÉCIMAL ===== */
+    /* ===== CALCUL DU JOUR DANS LE CALENDRIER ===== */
+    // prendre la différence en ms
+    let diffMs = now - baseDate;
 
-    const diffMs = now - baseDate;
-    const totalDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+    // convertir en jours décimaux exacts
+    let totalDays = diffMs / (1000*60*60*24);
 
-    let remainingDays = totalDays;
+    // ARRETER LA FRACTION DE JOUR pour que le jour ne passe qu'à minuit réel
+    let dayCount = Math.floor(totalDays); // correction minime
+
+    let remainingDays = dayCount;
 
     const year = Math.floor(remainingDays / daysPerYear);
     remainingDays %= daysPerYear;
@@ -30,39 +33,37 @@ function updateClock() {
     const month = Math.floor(remainingDays / daysPerMonth);
     remainingDays %= daysPerMonth;
 
-    const day = remainingDays;
+    let day = remainingDays;
 
-    const formattedDate =
-        String(day + 1).padStart(3, '0') + "/" +     // 001 → 100
-        String(month).padStart(3, '0') + "/" +  // 001 → 100
-        String(year).padStart(4, '0');
-
-    document.getElementById('date').textContent = formattedDate;
-
+    
     /* ===== TEMPS ÉCOULÉ DEPUIS 12:09 ===== */
-
     const reference = new Date();
-    reference.setHours(referenceHour);
-    reference.setMinutes(referenceMinute);
-    reference.setSeconds(0);
-    reference.setMilliseconds(0);
+
+    if((reference.getHours() == referenceHour && reference.getMinutes() >= referenceMinute) || reference.getHours() > referenceHour) {
+        day += 1;
+    }     
+    
+    reference.setHours(referenceHour, referenceMinute, 0, 0);
+
+    document.getElementById('date').textContent =
+        `${String(day).padStart(2,'0')} / ${String(month).padStart(2,'0')} / ${String(year).padStart(4,'0')}`;
+
 
     let diff = now - reference;
-
-    if (diff < 0) {
+    if(diff < 0){
         reference.setDate(reference.getDate() - 1);
         diff = now - reference;
     }
 
-    const totalSeconds = Math.floor(diff / 1000);
-    const hours = Math.floor(totalSeconds / 3600);
-    const minutes = Math.floor((totalSeconds % 3600) / 60);
-    const seconds = totalSeconds % 60;
+    const totalSeconds = Math.floor(diff/1000);
+    const hours = Math.floor(totalSeconds/3600);
+    const minutes = Math.floor((totalSeconds%3600)/60);
+    const seconds = totalSeconds%60;
 
     const formattedTime =
-        String(hours).padStart(2, '0') + ":" +
-        String(minutes).padStart(2, '0') + ":" +
-        String(seconds).padStart(2, '0');
+        String(hours).padStart(2,'0') + ":" +
+        String(minutes).padStart(2,'0') + ":" +
+        String(seconds).padStart(2,'0');
 
     document.getElementById('time').textContent = formattedTime;
 }
@@ -105,4 +106,31 @@ window.addEventListener("wheel", (e) => {
 
 document.getElementById('goTop').addEventListener('click', () => {
     scrollToSection(0);
+});
+
+function convertDate(input){
+    const selected = new Date(input);
+    const deltaDays = Math.floor((selected - baseDate) / (1000*60*60*24));
+
+    let remainingDays = deltaDays;
+
+    const year = Math.floor(remainingDays / daysPerYear);
+    remainingDays %= daysPerYear;
+
+    const month = Math.floor(remainingDays / daysPerMonth); // 1→100
+    remainingDays %= daysPerMonth;
+
+    const day = remainingDays + 1; // jour commence à 1
+
+    return `${String(day).padStart(2,'0')} / ${String(month).padStart(2,'0')} / ${String(year).padStart(4,'0')}`;
+}
+
+document.getElementById('convertBtn').addEventListener('click', ()=>{
+    const inputVal = document.getElementById('inputDate').value;
+    if(!inputVal){
+        document.getElementById('decimalResult').textContent = 'Choisis une date !';
+        return;
+    }
+    const decimalDate = convertDate(inputVal);
+    document.getElementById('decimalResult').textContent = decimalDate;
 });
