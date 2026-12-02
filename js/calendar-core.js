@@ -10,13 +10,22 @@ export const DAYS_PER_YEAR = DAYS_PER_MONTH * MONTHS_PER_YEAR;
 
 const MS_PER_DAY = 1000 * 60 * 60 * 24;
 
+function floorDiv(a, n) {
+  return Math.floor(a / n);
+}
+
+function floorMod(a, n) {
+  return ((a % n) + n) % n;
+}
+
+// Seule l'année peut être négative (avant l'epoch) : jour et mois restent
+// toujours des compteurs positifs (0 à 99) grâce à une division euclidienne.
 function splitDayCount(dayCount) {
-  let remaining = dayCount;
-  const year = Math.floor(remaining / DAYS_PER_YEAR);
-  remaining %= DAYS_PER_YEAR;
-  const month = Math.floor(remaining / DAYS_PER_MONTH);
-  remaining %= DAYS_PER_MONTH;
-  return { year, month, day: remaining };
+  const year = floorDiv(dayCount, DAYS_PER_YEAR);
+  const dayOfYear = floorMod(dayCount, DAYS_PER_YEAR);
+  const month = floorDiv(dayOfYear, DAYS_PER_MONTH);
+  const day = floorMod(dayOfYear, DAYS_PER_MONTH);
+  return { year, month, day };
 }
 
 function isPastRollover(date) {
