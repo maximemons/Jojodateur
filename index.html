@@ -51,7 +51,6 @@
       <div class="panel clock-panel">
         <p class="clock-date" id="clockDate">--- / --- / ----</p>
         <p class="clock-time" id="clockTime">--:--:--</p>
-        <p class="muted clock-caption">Le jour bascule chaque jour à 12:09, pas à minuit.</p>
       </div>
     </section>
 
@@ -79,6 +78,8 @@
           </button>
         </div>
       </div>
+
+      <p class="muted note">Seule l'année peut être négative (avant le 08/12/2025) : le jour et le mois restent toujours des nombres positifs, de 00 à 99.</p>
     </section>
 
     <!-- ================= Repères ================= -->
@@ -92,7 +93,7 @@
           <table>
             <tr><th>Grégorien</th><th>Johanien</th></tr>
             <tr><td>01/01/2026</td><td>25 / 00 / 0000</td></tr>
-            <tr><td>14/07/2016</td><td>-33 / -35 / -0001</td></tr>
+            <tr><td>14/07/2016</td><td>67 / 65 / -0001</td></tr>
           </table>
         </div>
       </div>
@@ -102,12 +103,12 @@
         <div class="table-wrap">
           <table>
             <tr><th>Évènement</th><th>Date johanienne</th></tr>
-            <tr><td>Prise de la Bastille</td><td>57 / 37 / -0009</td></tr>
-            <tr><td>Début du règne de Napoléon</td><td>78 / 91 / -0009</td></tr>
-            <tr><td>Début 1<sup>ère</sup> guerre mondiale</td><td>25 / 94 / -0005</td></tr>
-            <tr><td>Armistice 1945</td><td>67 / 06 / -0003</td></tr>
-            <tr><td>Mai 1968</td><td>62 / 90 / -0003</td></tr>
-            <tr><td>Élection Macron</td><td>64 / 69 / -0001</td></tr>
+            <tr><td>Prise de la Bastille</td><td>57 / 36 / -0009</td></tr>
+            <tr><td>Sacre de Napoléon</td><td>76 / 92 / -0009</td></tr>
+            <tr><td>Début 1<sup>ère</sup> guerre mondiale</td><td>25 / 93 / -0005</td></tr>
+            <tr><td>Armistice 1945</td><td>67 / 05 / -0003</td></tr>
+            <tr><td>Mai 1968</td><td>63 / 89 / -0003</td></tr>
+            <tr><td>Élection Macron</td><td>64 / 68 / -0001</td></tr>
           </table>
         </div>
       </div>
@@ -122,6 +123,7 @@
         <p>Le calendrier commence au <strong>08/12/2025 à 12:09</strong> <i>(selon le calendrier grégorien)</i>, qui correspond au jour 01/00/0000 johanien.</p>
         <p><strong>1</strong> mois équivaut à <strong>100</strong> jours, <strong>1</strong> an équivaut à <strong>100</strong> mois, soit 10 000 jours par an.</p>
         <p>Chaque jour bascule à <strong>12:09</strong> précises plutôt qu'à minuit : l'horloge de l'onglet « Horloge » avance donc d'un jour johanien en plein milieu de la journée réelle.</p>
+        <p>Dans une date johanienne, seule l'<strong>année</strong> peut être négative, pour les dates antérieures au 08/12/2025 : le <strong>jour</strong> et le <strong>mois</strong> restent toujours compris entre 00 et 99.</p>
       </div>
 
       <p class="muted note">Tout est calculé dans ce navigateur : aucune date ni aucune information n'est envoyée ou conservée sur un serveur. Seuls les réglages d'affichage sont gardés sur cet appareil.</p>
