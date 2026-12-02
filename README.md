@@ -7,6 +7,7 @@ Horloge et convertisseur pour le calendrier johanien, un calendrier décimal pou
 - Le calendrier commence au **08/12/2025 à 12:09** (calendrier grégorien), qui correspond au **01/00/0000** johanien.
 - **1 mois** = **100 jours**, **1 an** = **100 mois**, soit 10 000 jours par an.
 - Le jour bascule chaque jour à **12:09** précises, pas à minuit : l'horloge avance d'un jour johanien en plein milieu de la journée réelle.
+- Dans une date johanienne, **seule l'année peut être négative** (pour les dates antérieures au 08/12/2025) : le **jour** et le **mois** restent toujours des nombres positifs, de 00 à 99.
 
 ## Ce qu'on peut faire
 
