@@ -1,0 +1,23 @@
+{
+  "name": "Jojodateur",
+  "short_name": "Jojodateur",
+  "description": "Horloge et convertisseur pour le calendrier johanien : 100 jours par mois, 100 mois par an, calculé dans le navigateur.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B0D12",
+  "theme_color": "#0B0D12",
+  "categories": ["utilities"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "shortcuts": [
+    { "name": "Convertisseur", "url": "./#convertisseur", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Horloge", "url": "./#horloge", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
