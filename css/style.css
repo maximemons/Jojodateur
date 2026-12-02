@@ -209,11 +209,6 @@ h1 {
   font-variant-numeric: tabular-nums;
 }
 
-.clock-caption {
-  margin-top: 14px;
-  font-size: 0.9rem;
-}
-
 .clock-panel.pulse {
   animation: clock-pulse 0.7s ease;
 }
