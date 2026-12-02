@@ -1,97 +1,177 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jojodateur</title>
-    <link rel="stylesheet" href="styles/index.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Jojodateur</title>
+  <meta name="description" content="Horloge et convertisseur pour le calendrier johanien : 100 jours par mois, 100 mois par an, calculé dans le navigateur.">
+  <meta name="theme-color" content="#0B0D12">
+  <meta name="referrer" content="no-referrer">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Jojodateur">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    
-    <article class="main-clock" id="top">
-        <div class="title" id="title">
-            <h2>Calendrier Johanien</h2>
-            <br/><br/>
-        </div>
-        <div class="date" id="date"></div>
-        <div class="time" id="time"></div>
-    </article>
-    
-    <article>
-        <div class="content">
-            <h2>Comment ça fonctionne ?</h2>
-            <p>Le principe est assez simple. Le calendrier commence au 08/12/2025 à 12:09 <i>(selon l'ancien calendrier grégorien).</i></p>
-            <p><strong>1</strong> mois équivaut à <strong>100</strong> jours, <strong>1</strong> an équivaut à <strong>100</strong> mois</p>
-        </div>
-    </article>
-    
-    <article>
-        <div class="content">
-            Exemples : <br><br>
-            <table>
-                <tr>
-                    <th>Calendrier grégorien</th>
-                    <th>Calendrier johanien</th>
-                </tr>
-                <tr>
-                    <td>01/01/2026</td>
-                    <td>25/00/0000</td>
-                </tr>
-                <tr>
-                    <td>14/07/2016</td>
-                    <td>-33/-35/-0001</td>
-                </tr>
-            </table>
-        </div>
-    </article>
 
-    <article>
-        <div class="content">
-            <h2>Calculateur de date</h2>
-            <p>Choisis une date et vois son équivalent dans le calendrier Johanien :</p>
-            <input type="date" id="inputDate">
-            <button id="convertBtn">Convertir</button>
-            <p>Résultat : <span id="decimalResult">---</span></p>
-        </div>
-    </article>
+  <!-- Icônes réutilisées (navigation, actions) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-convert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13M17 7l-3-3M17 7l-3 3"/><path d="M20 17H7M7 17l3 3M7 17l3-3"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v2.4M12 18.6V21M21 12h-2.4M5.4 12H3M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7M18.4 18.4l-1.7-1.7M7.3 7.3 5.6 5.6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-today" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="12" cy="15" r="2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4 10-10"/></symbol>
+  </svg>
 
-    <article>
-        <div class="content">
-            D'un point de vue historique : <br><br>
-            <table>
-                <tr>
-                    <th>Évenement</th>
-                    <th>Date johanienne</th>
-                </tr>
-                <tr>
-                    <td>Prise de la Bastille</td>
-                    <td>57/37/-0009</td>
-                </tr>
-                <tr>
-                    <td>Début du règne de Napoléon</td>
-                    <td>78/91/-0009</td>
-                </tr>
-                <tr>
-                    <td>Début 1<sup>ère</sup> guerre mondiale</td>
-                    <td>25/94/-0005</td>
-                </tr>
-                <tr>
-                    <td>Armistice 1945</td>
-                    <td>67/06/-0003</td>
-                </tr>
-                <tr>
-                    <td>Mai 1968</td>
-                    <td>62/90/-0003</td>
-                </tr>
-                <tr>
-                    <td>Élection Macron</td>
-                    <td>64/69/-0001</td>
-                </tr>
-            </table>
+  <header class="top">
+    <a class="brand" href="#horloge" aria-label="Jojodateur, accueil">
+      <img src="favicon.svg" alt="" width="32" height="32">
+      <span>Jojodateur</span>
+    </a>
+    <button class="account-btn" id="settingsBtn" type="button" aria-haspopup="dialog">
+      <svg class="gear" aria-hidden="true"><use href="#i-gear"/></svg>
+      <span>Réglages</span>
+    </button>
+  </header>
+
+  <main id="main">
+
+    <!-- ================= Horloge ================= -->
+    <section class="view" id="view-horloge" aria-labelledby="t-horloge">
+      <h1 id="t-horloge">Horloge johanienne</h1>
+      <p class="lede">Le calendrier johanien démarre le 08/12/2025 à 12:09. Un mois compte 100 jours, une année compte 100 mois.</p>
+
+      <div class="panel clock-panel">
+        <p class="clock-date" id="clockDate">--- / --- / ----</p>
+        <p class="clock-time" id="clockTime">--:--:--</p>
+        <p class="muted clock-caption">Le jour bascule chaque jour à 12:09, pas à minuit.</p>
+      </div>
+    </section>
+
+    <!-- ================= Convertisseur ================= -->
+    <section class="view" id="view-convertisseur" aria-labelledby="t-convertisseur">
+      <h1 id="t-convertisseur">Convertisseur</h1>
+      <p class="lede">Choisis une date du calendrier grégorien et vois son équivalent johanien.</p>
+
+      <div class="panel">
+        <label class="field-label" for="inputDate">Date grégorienne</label>
+        <div class="row spread">
+          <input type="date" id="inputDate" class="date-input">
+          <button class="icon-btn" type="button" id="todayBtn" aria-label="Aujourd'hui">
+            <svg aria-hidden="true"><use href="#i-today"/></svg>
+          </button>
         </div>
-    </article>
-    
-    <button id="goTop">↑</button>
-    <script src="scripts/index.js"></script>
+      </div>
+
+      <div class="panel vault">
+        <p class="field-label" style="margin:0 0 6px">Date johanienne</p>
+        <p class="secret" id="convertResult" aria-live="polite">--- / --- / ----</p>
+        <div class="vault-actions">
+          <button class="btn on-vault" type="button" id="copyBtn">
+            <svg aria-hidden="true"><use href="#i-copy"/></svg><span>Copier</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Repères ================= -->
+    <section class="view" id="view-reperes" aria-labelledby="t-reperes">
+      <h1 id="t-reperes">Repères</h1>
+      <p class="lede">Quelques correspondances entre les deux calendriers.</p>
+
+      <div class="panel">
+        <p class="field-label">Exemples</p>
+        <div class="table-wrap">
+          <table>
+            <tr><th>Grégorien</th><th>Johanien</th></tr>
+            <tr><td>01/01/2026</td><td>25 / 00 / 0000</td></tr>
+            <tr><td>14/07/2016</td><td>-33 / -35 / -0001</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <p class="field-label">Dates historiques</p>
+        <div class="table-wrap">
+          <table>
+            <tr><th>Évènement</th><th>Date johanienne</th></tr>
+            <tr><td>Prise de la Bastille</td><td>57 / 37 / -0009</td></tr>
+            <tr><td>Début du règne de Napoléon</td><td>78 / 91 / -0009</td></tr>
+            <tr><td>Début 1<sup>ère</sup> guerre mondiale</td><td>25 / 94 / -0005</td></tr>
+            <tr><td>Armistice 1945</td><td>67 / 06 / -0003</td></tr>
+            <tr><td>Mai 1968</td><td>62 / 90 / -0003</td></tr>
+            <tr><td>Élection Macron</td><td>64 / 69 / -0001</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Comment ça marche ================= -->
+    <section class="view" id="view-apropos" aria-labelledby="t-apropos">
+      <h1 id="t-apropos">Comment ça marche</h1>
+      <p class="lede">Le principe est simple : un calendrier décimal, calculé entièrement sur cet appareil.</p>
+
+      <div class="panel">
+        <p>Le calendrier commence au <strong>08/12/2025 à 12:09</strong> <i>(selon le calendrier grégorien)</i>, qui correspond au jour 01/00/0000 johanien.</p>
+        <p><strong>1</strong> mois équivaut à <strong>100</strong> jours, <strong>1</strong> an équivaut à <strong>100</strong> mois, soit 10 000 jours par an.</p>
+        <p>Chaque jour bascule à <strong>12:09</strong> précises plutôt qu'à minuit : l'horloge de l'onglet « Horloge » avance donc d'un jour johanien en plein milieu de la journée réelle.</p>
+      </div>
+
+      <p class="muted note">Tout est calculé dans ce navigateur : aucune date ni aucune information n'est envoyée ou conservée sur un serveur. Seuls les réglages d'affichage sont gardés sur cet appareil.</p>
+    </section>
+  </main>
+
+  <nav class="tabs" aria-label="Navigation principale">
+    <ul>
+      <li><a href="#horloge"><svg aria-hidden="true"><use href="#i-clock"/></svg>Horloge</a></li>
+      <li><a href="#convertisseur"><svg aria-hidden="true"><use href="#i-convert"/></svg>Convertir</a></li>
+      <li><a href="#reperes"><svg aria-hidden="true"><use href="#i-list"/></svg>Repères</a></li>
+      <li><a href="#apropos"><svg aria-hidden="true"><use href="#i-info"/></svg>Infos</a></li>
+    </ul>
+  </nav>
+
+  <!-- Réglages -->
+  <dialog id="settingsDialog" aria-labelledby="setTitle">
+    <div class="dialog-body">
+      <button class="dialog-close" type="button" data-close aria-label="Fermer">×</button>
+      <h2 id="setTitle">Réglages</h2>
+
+      <section>
+        <p class="muted">Tout est calculé dans ce navigateur. Seuls ces réglages sont gardés sur cet appareil.</p>
+      </section>
+
+      <section>
+        <label class="switch" style="margin-bottom:14px">
+          <span>Afficher les secondes</span>
+          <input type="checkbox" id="prefSeconds">
+          <span class="track" aria-hidden="true"></span>
+        </label>
+        <label class="switch">
+          <span>
+            <strong>Effet au changement de jour</strong><br>
+            <span class="muted">Un bref éclat (et une vibration si l'appareil le permet) quand le jour johanien bascule.</span>
+          </span>
+          <input type="checkbox" id="prefPulse">
+          <span class="track" aria-hidden="true"></span>
+        </label>
+      </section>
+
+      <section>
+        <p class="muted" style="margin-top:0">Remet tous les réglages à zéro sur cet appareil.</p>
+        <button class="btn danger small" id="resetPrefs" type="button">Réinitialiser les réglages</button>
+      </section>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
 </body>
 </html>
